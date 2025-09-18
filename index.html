@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura de Agente AI 100% Local</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Technical Blue (#0A3D62, #0C5A8A, #3C8AB8, #78B9DF, #B5DDF2) -->
+    <!-- Application Structure Plan: A single-page infographic designed as a top-to-bottom flowchart. The narrative follows the journey of a user's voice command through the different stages of local AI processing: from being "heard" (STT), "understood" (NLU/SLM), "acted upon" (Orchestrator), and finally "responded to" (TTS). This linear flow makes a complex technical architecture easy to follow and understand. -->
+    <!-- Visualization & Content Choices: 
+    - Full Architecture -> Organize/Inform -> HTML/CSS Flowchart -> The best way to represent a system's components and their interconnections without using prohibited libraries. Each component is a styled card, and flexbox/borders are used to create connecting arrows, ensuring a clear visual path. (NO SVG, NO MERMAID).
+    - Component Options -> Organize -> HTML/CSS Lists -> Within each main component card, a simple list is used to present the different technology choices (e.g., different SLM models, different STT engines), providing a comprehensive overview of the technical landscape. (NO SVG).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .flow-arrow {
+            color: #78B9DF;
+        }
+        .component-card {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #0C5A8A;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .tech-list li {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="container mx-auto px-4 py-12">
+        <header class="text-center mb-16">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-[#0A3D62]">Anatomía de un Agente AI 100% Local</h1>
+            <p class="mt-3 max-w-3xl mx-auto text-lg text-gray-600">Componentes esenciales para ejecutar un asistente conversacional avanzado directamente en un dispositivo móvil, sin conexión a la nube.</p>
+        </header>
+
+        <div class="flex flex-col items-center space-y-4">
+            <!-- INICIO: Input del Usuario -->
+            <div class="text-center">
+                <div class="p-4 bg-green-100 border-2 border-dashed border-green-400 rounded-full inline-block text-4xl">
+                    🗣️
+                </div>
+                <p class="mt-2 font-semibold text-gray-700">Comando de Voz del Usuario</p>
+            </div>
+            <div class="text-4xl font-light flow-arrow">↓</div>
+
+            <!-- COMPONENTE 1: Speech-to-Text (STT) -->
+            <div class="component-card w-full max-w-lg">
+                <h2 class="text-xl font-bold text-[#0C5A8A]">1. Las Orejas: Motor Speech-to-Text (STT)</h2>
+                <p class="text-gray-600 mt-2">Convierte la señal de audio de la voz en texto plano. Debe ser altamente eficiente y funcionar offline.</p>
+                <h3 class="font-semibold mt-4 mb-2 text-gray-700">Opciones Tecnológicas:</h3>
+                <ul class="flex flex-wrap justify-center gap-2 tech-list">
+                    <li>Vosk</li>
+                    <li>Whisper.cpp</li>
+                    <li>Picovoice</li>
+                    <li>Nativo del OS</li>
+                </ul>
+            </div>
+            <div class="text-4xl font-light flow-arrow">↓</div>
+            
+            <!-- COMPONENTE 2: NLU / Inferencia -->
+            <div class="component-card w-full max-w-2xl relative">
+                <h2 class="text-xl font-bold text-[#0C5A8A]">2. El Cerebro: Motor de Inferencia y SLM</h2>
+                <p class="text-gray-600 mt-2">El núcleo del agente. Interpreta la intención del texto, extrae entidades clave y decide la acción a tomar, consultando su memoria.</p>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="font-semibold text-gray-700">A. Motor de Inferencia</h3>
+                        <p class="text-sm text-gray-500 mb-2">El software que ejecuta el modelo.</p>
+                        <ul class="flex flex-wrap justify-center gap-2 tech-list">
+                            <li>TensorFlow Lite</li>
+                            <li>ONNX Runtime</li>
+                            <li>PyTorch Mobile</li>
+                            <li>llama.cpp / mlc-llm</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg border">
+                        <h3 class="font-semibold text-gray-700">B. Modelo de Lenguaje (SLM)</h3>
+                        <p class="text-sm text-gray-500 mb-2">El modelo de IA optimizado.</p>
+                        <ul class="flex flex-wrap justify-center gap-2 tech-list">
+                            <li>Phi-3 Mini</li>
+                            <li>Llama 3 (8B)</li>
+                            <li>Gemma (2B)</li>
+                            <li>Qwen 2 (1.5B)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Flecha hacia la base de conocimiento -->
+                <div class="hidden md:block absolute top-1/2 -right-20 text-4xl font-light flow-arrow transform -translate-y-1/2">
+                    →
+                </div>
+                 <div class="block md:hidden text-4xl font-light flow-arrow mt-4">↓</div>
+            </div>
+
+            <!-- Conexión a Base de Conocimiento -->
+            <div class="flex flex-col md:flex-row items-center w-full justify-center">
+                <div class="md:w-full md:max-w-2xl"></div> <!-- Espaciador -->
+                <div class="w-full md:w-auto">
+                    <!-- COMPONENTE 3: Base de Conocimiento -->
+                    <div class="component-card w-full max-w-lg mt-4 md:mt-0" style="border-top-color: #3C8AB8;">
+                        <h2 class="text-xl font-bold text-[#3C8AB8]">3. La Memoria: Base de Conocimiento Local</h2>
+                        <p class="text-gray-600 mt-2">Contiene la información especializada (normativas, procedimientos) que el agente usa para dar respuestas relevantes y contextuales.</p>
+                        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-lg border">
+                                <h3 class="font-semibold text-gray-700">A. Base de Datos Vectorial</h3>
+                                <p class="text-sm text-gray-500">Para búsqueda semántica.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border">
+                                 <h3 class="font-semibold text-gray-700">B. Almacén de Datos</h3>
+                                 <p class="text-sm text-gray-500">Documentos, JSON, SQLite.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-4xl font-light flow-arrow -mt-4">↓</div>
+
+            <!-- COMPONENTE 4: Orquestador de Acciones -->
+            <div class="component-card w-full max-w-lg" style="border-top-color: #78B9DF;">
+                <h2 class="text-xl font-bold text-[#78B9DF]">4. Las Manos: Orquestador de Acciones</h2>
+                <p class="text-gray-600 mt-2">Ejecuta la acción decidida por el "Cerebro". Esto implica interactuar con otras partes de la app o del sistema operativo.</p>
+                <h3 class="font-semibold mt-4 mb-2 text-gray-700">Tareas Ejecutables:</h3>
+                <ul class="flex flex-wrap justify-center gap-2 tech-list">
+                    <li>Llamar funciones de la app</li>
+                    <li>Manipular BD local (tareas, etc.)</li>
+                    <li>Interactuar con el OS (notificaciones)</li>
+                </ul>
+            </div>
+            <div class="text-4xl font-light flow-arrow">↓</div>
+
+            <!-- COMPONENTE 5: Text-to-Speech (TTS) -->
+            <div class="component-card w-full max-w-lg" style="border-top-color: #B5DDF2;">
+                <h2 class="text-xl font-bold text-[#0C5A8A]">5. La Boca: Motor Text-to-Speech (TTS)</h2>
+                <p class="text-gray-600 mt-2">Sintetiza la respuesta de texto generada por el agente en una voz audible y natural para el usuario.</p>
+                <h3 class="font-semibold mt-4 mb-2 text-gray-700">Opciones Tecnológicas:</h3>
+                <ul class="flex flex-wrap justify-center gap-2 tech-list">
+                    <li class="bg-blue-100 border-blue-300">Nativo del OS (Recomendado)</li>
+                    <li>Piper</li>
+                    <li>Picovoice Orca</li>
+                </ul>
+            </div>
+            <div class="text-4xl font-light flow-arrow">↓</div>
+
+            <!-- FINAL: Respuesta del Agente -->
+            <div class="text-center">
+                <div class="p-4 bg-blue-100 border-2 border-dashed border-blue-400 rounded-full inline-block text-4xl">
+                    💬
+                </div>
+                <p class="mt-2 font-semibold text-gray-700">Respuesta Audible del Agente</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
